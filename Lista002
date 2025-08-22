@@ -1,0 +1,69 @@
+1.Gerador de senhas:
+import java.util.Random;
+
+public class GeradorSenha {
+    public static void main(String[] args) {
+        String caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        Random random = new Random();
+        StringBuilder senha = new StringBuilder();
+
+        for (int i = 0; i < 8; i++) {
+            int index = random.nextInt(caracteres.length());
+            senha.append(caracteres.charAt(index));
+        }
+
+        System.out.println("Senha gerada: " + senha.toString());
+    }
+}
+
+2.Gerador de jogador:
+import java.util.Random;
+
+public class GeradorJogador {
+    public static void main(String[] args) {
+        String[] nomes = {"Cássio", "Neymar", "Gabriel", "Vinícius", "Lucas"};
+        String[] sobrenomes = {"Ramos", "Silva", "Souza", "Oliveira", "Costa"};
+        String[] posicoes = {"goleiro", "atacante", "zagueiro", "meia", "lateral"};
+        String[] times = {"Corinthians", "Real Madrid", "Barcelona", "PSG", "Palmeiras"};
+
+        Random random = new Random();
+
+        String nome = nomes[random.nextInt(nomes.length)];
+        String sobrenome = sobrenomes[random.nextInt(sobrenomes.length)];
+        String posicao = posicoes[random.nextInt(posicoes.length)];
+        String time = times[random.nextInt(times.length)];
+        int idade = 18 + random.nextInt(23); // idade de 18 a 40
+
+        System.out.println(nome + " " + sobrenome + " é um futebolista brasileiro de " 
+                           + idade + " anos que atua como " + posicao + 
+                           ". Atualmente defende o " + time + ".");
+    }
+}
+
+3.Gerador de Pokémon:
+
+import java.util.Random;
+import java.util.Scanner;
+
+public class GeradorPokemon {
+    public static void main(String[] args) {
+        String[] nomes = {"Pikachu", "Charmander", "Squirtle", "Bulbasaur", "Eevee", "Gengar"};
+        String[] tipos = {"Elétrico", "Fogo", "Água", "Planta", "Fantasma", "Normal"};
+
+        Scanner sc = new Scanner(System.in);
+        Random random = new Random();
+
+        System.out.print("Quantos Pokémon deseja gerar? ");
+        int quantidade = sc.nextInt();
+
+        for (int i = 0; i < quantidade; i++) {
+            String nome = nomes[random.nextInt(nomes.length)];
+            String tipo = tipos[random.nextInt(tipos.length)];
+            int nivel = 1 + random.nextInt(100); // nível entre 1 e 100
+
+            System.out.println(nome + " é um Pokémon do tipo " + tipo + " de nível " + nivel + ".");
+        }
+
+        sc.close();
+    }
+}
